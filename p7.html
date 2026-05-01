@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CarZone</title>
+        <meta charset="UTF-8"/>
+        <link rel="stylesheet" href="style/css.css">
+ <script>
+                                    function toggleMode() {
+            document.body.classList.toggle("dark-mode");
+                                  }
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirmPassword").value;
+    let error = document.getElementById("error");
+
+    error.textContent = "";
+
+    if (password.length < 6) {
+        e.preventDefault();
+        error.textContent = "Password must be at least 6 characters";
+        return;
+    }
+
+    if (password !== confirm) {
+        e.preventDefault();
+        error.textContent = "Passwords do not match";
+
+        return;
+    }
+
+});
+</script>
+    </head>
+
+    <body>
+        
+        <header>
+            <h1><b>Car Zoon</b></h1>
+             <button onclick="toggleMode()">Toggle</button>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="p1.html">Cars </a>
+                <a href="p2.html">Car Details</a>
+                <a href="p3.html">Compare Cars</a>
+                <a href="p4.html"> Discounts</a>
+                <a href="p5.html">About Us</a>
+                <a href="p6.html">Contact</a> 
+                <a href="p7.html">Login </a>
+            </nav>
+            
+        </header>
+        <main>
+            <h2>login</h2>
+       <form>
+          <label>Enter Your Name</label>
+          <input type="text" placeholder="Enter Your Name" required>
+          <label>Enter Your Email</label>
+          <input type="email" placeholder="Enter Your Email" required>
+          <label>Enter Your Password </label>
+          <input type="password" placeholder="Enter Your Password" required>
+          <input type="submit">
+          
+       </form>
+            <br>
+           <h2>Create Account</h2>
+        <form id="registerForm">
+          <label>Enter Your Name</label>
+          <input type="text" placeholder="Enter Your Name" required>
+          <label>Enter Your Email</label>
+          <input type="email" placeholder="Enter Your Email" required>
+          <label>Enter Your Password </label>
+          <input type="password" id="password"  placeholder="Enter Your Password" required>
+          <label>Confirm Password </label>
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+          <input type="submit">
+          <p id="error"></p>
+        </main>
+       </form> 
+    </body>
+ <footer>
+
+
+        <p>&copy;2026 CarZone|All Right Reserved</p>
+        </footer>
+        
+</html>
